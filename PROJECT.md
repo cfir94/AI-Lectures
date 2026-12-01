@@ -867,3 +867,8 @@ Integrated upstream 85a41f4 first. Cascades now use opaque per-word paint and op
 - The single-investigation summary is hidden; the table row stays as the explicit bridge into part two. Part three gains "lessons into tasks" (owner by role, date, how we know). The closing slide now points at the draft prompt for the next real event.
 - The prompts on the slides were written here; the other session's prompt sheet (11 prompts) was not seen, so the handout and the slides may word them differently.
 
+### 2026-12-01 — safety workshop: finding sources with Perplexity
+
+- Five slides between the common-patterns slide and the circular comparison: what Perplexity is (web search that answers with a link per claim, unlike NotebookLM which works on uploaded sources), three ways to search (ask by topic, check a known circular, upload the cleaned raw file and ask what applies), and a prompt slide for each. The circular found there is what part two then compares against. 36 shown slides.
+- Tests: Perplexity prompts are held to asking for a link per claim instead of opening with "במקורות יש". The Word prompt sheet carries the three new prompts in their own section.
+

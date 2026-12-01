@@ -23,7 +23,7 @@ test('every deck is its own document',()=>{
   assert.equal(shown.length,29);
   assert.equal(visual.slides.filter(s=>C.isShown(s)).length,30);
   assert.equal(merom.slides.filter(s=>C.isShown(s)).length,30);
-  assert.equal(safety.slides.filter(s=>C.isShown(s)).length,31);
+  assert.equal(safety.slides.filter(s=>C.isShown(s)).length,36);
 });
 
 /* The prompts are the thing the room was promised: a demo slide keeps its
@@ -97,7 +97,15 @@ test('the safety workshop shows no identifying detail',()=>{
     assert.ok(!text.includes(banned),`the safety deck carries "${banned}"`);
   const demos=safety.slides.filter(s=>s.type==='demo');
   assert.ok(demos.filter(s=>C.isShown(s)).length>=5);
-  const asks=demos.filter(s=>C.isShown(s)&&s.id!=='i-video');
+  /* Perplexity searches the web rather than a notebook's sources, so its
+     prompts ask for a link per claim instead of opening with the sources. */
+  const search=demos.filter(s=>C.isShown(s)&&s.tool==='Perplexity');
+  assert.ok(search.length>=3,'the source-finding slides are missing');
+  for(const s of search){
+    assert.equal(s.link,'https://www.perplexity.ai');
+    assert.match(s.prompt,/קישור/,`${s.id} does not ask for a link to the source`);
+  }
+  const asks=demos.filter(s=>C.isShown(s)&&s.id!=='i-video'&&s.tool!=='Perplexity');
   assert.ok(asks.length>=4,'the prompt check examined nothing');
   for(const s of asks){
     assert.match(s.prompt,/^במקורות יש/,`${s.id} prompt does not open with its context`);
@@ -108,7 +116,7 @@ test('the safety workshop shows no identifying detail',()=>{
   for(const s of asks)
     assert.doesNotMatch(s.prompt,/פרטים מזהים/,`${s.id} asks the tool to find identifying detail`);
   /* Every practice slide says, in its emphasised line, which file goes up. */
-  const practice=[...demos.filter(s=>C.isShown(s)&&s.id!=='i-tomorrow'),safety.slides.find(s=>s.id==='i-practice')];
+  const practice=[...demos.filter(s=>C.isShown(s)&&s.id!=='i-tomorrow'&&(s.tool!=='Perplexity'||s.upload)),safety.slides.find(s=>s.id==='i-practice')];
   for(const s of practice){
     /* The field, not a free object: a pinned box stays put while the
        headline above it wraps, and the two collided on a narrower screen. */
