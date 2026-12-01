@@ -941,7 +941,7 @@
       index,
       "demo-slide",
       `--headline-size:${size}cqw`,
-      `<div class="scene statement-scene">${tool || slide.mark ? `<span class="demo-tool">${slide.mark ? `<img src="${esc(slide.mark)}" alt="" class="demo-mark">` : ""}${tool ? `<span data-slide-text="tool">${esc(tool)}</span>` : ""}</span>` : ""}<h1><span data-slide-text="title">${headline(slide, title)}</span>${accent ? ` <span class="headline-accent" data-slide-text="accent">${headline(slide, accent, wordCount(title))}</span>` : ""}</h1>${caption(slide, slide.caption)}</div>${controls}`,
+      `<div class="scene statement-scene">${tool || slide.mark ? `<span class="demo-tool">${slide.mark ? `<img src="${esc(slide.mark)}" alt="" class="demo-mark">` : ""}${tool ? `<span data-slide-text="tool">${esc(tool)}</span>` : ""}</span>` : ""}<h1><span data-slide-text="title">${headline(slide, title)}</span>${accent ? ` <span class="headline-accent" data-slide-text="accent">${headline(slide, accent, wordCount(title))}</span>` : ""}</h1>${uploadLine(slide)}${caption(slide, slide.caption)}</div>${controls}`,
 
     );
   }
@@ -1069,6 +1069,10 @@
     state.running
       ? Math.max(0, Math.round((state.endsAt - Date.now()) / 1000))
       : state.left;
+  function uploadLine(slide) {
+    const upload = visibleText(slide, "upload");
+    return upload ? `<p class="scene-upload" data-slide-text="upload">${esc(upload)}</p>` : "";
+  }
   function timerSlide(slide, index) {
     const state = timerState(slide);
     const left = secondsLeft(state);
@@ -1077,7 +1081,7 @@
       index,
       `timer-slide ${state.running ? "running" : ""} ${left === 0 ? "elapsed" : ""}`,
       "",
-      `<div class="scene timer-scene">${visibleText(slide, "title") ? `<p class="scene-eyebrow" data-slide-text="title">${esc(slide.title)}</p>` : ""}<p class="timer-readout" data-timer dir="ltr">${clockText(left)}</p>${caption(slide, slide.caption)}</div><div class="scene-controls timer-controls"><button class="quiet-button" data-action="timer-toggle">${icon(state.running ? "pause" : "play")}${state.running ? "עצירה" : left === 0 ? "שוב" : "התחלה"}</button><button class="quiet-button" data-action="timer-reset">${icon("replay")}איפוס</button></div>`,
+      `<div class="scene timer-scene">${visibleText(slide, "title") ? `<p class="scene-eyebrow" data-slide-text="title">${esc(slide.title)}</p>` : ""}${uploadLine(slide)}<p class="timer-readout" data-timer dir="ltr">${clockText(left)}</p>${caption(slide, slide.caption)}</div><div class="scene-controls timer-controls"><button class="quiet-button" data-action="timer-toggle">${icon(state.running ? "pause" : "play")}${state.running ? "עצירה" : left === 0 ? "שוב" : "התחלה"}</button><button class="quiet-button" data-action="timer-reset">${icon("replay")}איפוס</button></div>`,
     );
   }
   /* The slide shows its own poster until the presenter presses play. Nothing is
@@ -1920,6 +1924,7 @@
     caption: "משפט מתחת",
     tool: "הכלי שפותחים",
     prompt: "הפרומפט — לא מוקרן, מועתק בלחיצה",
+    upload: "איזה קובץ מעלים — שורה מודגשת",
     word: "מילה",
     visual: "ההמחשה",
     composition: "קומפוזיציה",
