@@ -23,7 +23,7 @@ test('every deck is its own document',()=>{
   assert.equal(shown.length,29);
   assert.equal(visual.slides.filter(s=>C.isShown(s)).length,30);
   assert.equal(merom.slides.filter(s=>C.isShown(s)).length,30);
-  assert.equal(safety.slides.filter(s=>C.isShown(s)).length,24);
+  assert.equal(safety.slides.filter(s=>C.isShown(s)).length,25);
 });
 
 /* The prompts are the thing the room was promised: a demo slide keeps its
@@ -98,5 +98,26 @@ test('the safety workshop shows no identifying detail',()=>{
   const demos=safety.slides.filter(s=>s.type==='demo');
   assert.ok(demos.length>=6);
   for(const s of demos.filter(s=>s.tool!=='NotebookLM'))
-    assert.match(s.prompt,/המצורף|מצורפים|הקובץ/,`${s.id} prompt does not work on the uploaded document`);
+    assert.match(s.prompt,/במקורות|שבמקורות/,`${s.id} prompt does not point NotebookLM at its sources`);
+  /* Every practice slide says, in its emphasised line, which file goes up. */
+  const practice=[...demos.filter(s=>s.id!=='i-tomorrow'),safety.slides.find(s=>s.id==='i-practice')];
+  for(const s of practice){
+    const line=s.objects.find(o=>o.type==='text'&&/^(מעלים|מקור):/.test(o.text));
+    assert.ok(line,`${s.id} does not say which file to upload`);
+    assert.ok(Number(line.weight)>=600&&line.opacity==='100',`${s.id} names its file in a quiet line`);
+    assert.match(line.text,/\d\d/,`${s.id} names its file without the folder's number`);
+  }
+});
+
+/* The folder code is read back by tools/check-qr.mjs; this holds that the
+   slide carries that same code and opens the same folder. */
+test('the safety workshop folder code is the one that was verified',()=>{
+  const codes=JSON.parse(readFileSync(new URL('../assets/qr-workshops.json',import.meta.url),'utf8'));
+  const code=codes['inbal-drive'];
+  const slide=safety.slides.find(s=>s.id==='i-qr-folder');
+  assert.ok(C.isShown(slide));
+  const picture=slide.objects.find(o=>o.type==='image');
+  assert.equal(picture.picture,code.picture);
+  assert.equal(picture.link,code.url);
+  assert.equal(slide.link,code.url);
 });

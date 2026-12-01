@@ -843,3 +843,11 @@ Integrated upstream 85a41f4 first. Cascades now use opaque per-word paint and op
 - Demo prompts are the kit's own texts ("10 מה מעלים לאן"); the Excel slide is drawn from the lecturer's answer key, not a screenshot.
 - Pending: no client logo in the kit, so the title slide has none — add it if the presenter supplies one. Verified: tests 67/67, stage audit clean, all slides screenshotted settled.
 
+### 2026-12-01 — safety workshop, second round (presenter's notes)
+
+- The whole workshop runs on NotebookLM: a slide introducing it with its own mark, every demo slide on NotebookLM, every prompt rewritten for a notebook's sources ("התחקיר שבמקורות") instead of an attached file.
+- A QR code to the practice folder on Drive, no printed address (the link is too long to type). `tools/make-qr.mjs workshops` writes `assets/qr-workshops.json`, kept apart from `qr-codes.json` because the lecture's test binds every code there to a lecture slide; `tools/check-qr.mjs` takes the file as an argument. The code decodes to the folder URL without `?usp=sharing`, which Drive does not need.
+- "How an investigation is built" and the 5M slide are hidden, not deleted: the room writes investigations for a living. They are replaced by one slide on giving NotebookLM the methodology (file 02) and the learning-investigation template (file 22) as sources.
+- Files are referred to by the presenter's flat numbering 01–27. The file to upload is a bold free text object on each practice slide rather than the demo accent, because the demo renderer runs the accent inline with the title. Ranges are written "03 עד 09": a dash between two numbers flips in an RTL line.
+- Agenda generalised (summary / comparison and conclusions / passing it on) with larger cards; the golden-rule slide lost its strike-through, which read as deleting half of each item.
+
