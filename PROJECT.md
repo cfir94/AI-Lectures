@@ -834,3 +834,12 @@ Integrated upstream 85a41f4 first. Cascades now use opaque per-word paint and op
 - Nine of the thirty slides are diagrams; the rest are statements, five prompt slides, four timers and one `number` (the forty invoices that become one spreadsheet).
 - **Two factual claims in the outline are the presenter's own and were left as written**: that Opus 5.5 matches Fable 5.1 on most tasks, and that its running cost is 40% below Opus 5. The current model reference puts Opus 5.5's list price 20% under Opus 5 per token, so the 40% figure likely counts cost per completed task rather than per token. He was told, since the slide attributes it to Anthropic.
 - Verified: `npm test` 66 pass (the guards now span three course decks and five documents, each broken on purpose), `tools/stage-audit.mjs` clean over all five decks, and the model, scheduled-task and control slides opened and looked at. `src/content.json` and `dist/index.html` untouched.
+
+## 2026-12-01 — Inbal safety-coordinators workshop deck
+
+- A sixth document, `src/inbal-safety.json` → `dist/inbal-safety.html`, 24 shown slides from the presenter's 23-slide outline plus his photo introduction; his photo closing slide carries "תודה ושאלות". `npm run build` builds six decks.
+- Eleven diagrams `tools/diagrams/i-*.html`. Re-rendering the whole manifest is not byte-identical, so only the new `i-*` entries were added to `assets/diagrams.json`; the existing entries were kept as they were, or every older deck would have failed the "picture came from the manifest" test.
+- Privacy: the investigations keep initials, ages, dates and ward names on purpose (that is the exercise). The deck is public, so no original page is embedded; the demo slide shows a cleaned paraphrase, and a test fails if the surname, ages or dates from investigation 1 appear in any slide text.
+- Demo prompts are the kit's own texts ("10 מה מעלים לאן"); the Excel slide is drawn from the lecturer's answer key, not a screenshot.
+- Pending: no client logo in the kit, so the title slide has none — add it if the presenter supplies one. Verified: tests 67/67, stage audit clean, all slides screenshotted settled.
+
