@@ -23,7 +23,7 @@ test('every deck is its own document',()=>{
   assert.equal(shown.length,29);
   assert.equal(visual.slides.filter(s=>C.isShown(s)).length,30);
   assert.equal(merom.slides.filter(s=>C.isShown(s)).length,30);
-  assert.equal(safety.slides.filter(s=>C.isShown(s)).length,27);
+  assert.equal(safety.slides.filter(s=>C.isShown(s)).length,30);
 });
 
 /* The prompts are the thing the room was promised: a demo slide keeps its

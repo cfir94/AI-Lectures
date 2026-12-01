@@ -860,3 +860,10 @@ Integrated upstream 85a41f4 first. Cascades now use opaque per-word paint and op
 
 - The presenter saw the headline of a prompt slide run into its "מעלים: קובץ 01" line on his own screen: the line was a free object pinned at a fixed height, the headline flows. `demo` and `timer` now declare an optional `upload` text (60), rendered as `.scene-upload` in the scene flow, labelled in the editor. Documents without it are unchanged; every deck was re-audited clean. Checked at 1280×720 and 900×900.
 
+### 2026-12-01 — safety workshop, part one rebuilt around raw material
+
+- The presenter's point, worked out in another session: the published investigations are already the finished product, so summarising them with AI saves little. What coordinators actually do is turn raw material (interviews, the record, a site visit, staff messages) into an investigation.
+- Part one is now: why start from raw material → file 00 (a mock raw-material document built in that other session from investigation 01's facts, marked as a reconstruction, not an Inbal document) is cleaned by hand → uploaded with the methodology, file 02, which until now was never actually uploaded → draft investigation → check it against the methodology → only then add 01 and compare. A 12-minute practice runs the same chain.
+- The single-investigation summary is hidden; the table row stays as the explicit bridge into part two. Part three gains "lessons into tasks" (owner by role, date, how we know). The closing slide now points at the draft prompt for the next real event.
+- The prompts on the slides were written here; the other session's prompt sheet (11 prompts) was not seen, so the handout and the slides may word them differently.
+
