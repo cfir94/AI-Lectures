@@ -7,6 +7,7 @@ const read=(name)=>JSON.parse(readFileSync(new URL('../src/'+name,import.meta.ur
 const session=C.validate(read('bnei-zion.json'));
 const visual=C.validate(read('bnei-zion-3.json'));
 const merom=C.validate(read('merom-golan.json'));
+const safety=C.validate(read('inbal-safety.json'));
 const workshop=C.validate(read('golan.json'));
 const lecture=C.validate(read('content.json'));
 const shown=session.slides.filter(s=>C.isShown(s));
@@ -15,13 +16,14 @@ const shown=session.slides.filter(s=>C.isShown(s));
    under its document's id: two ids that match hand one deck the other's
    slides, in front of a room. */
 test('every deck is its own document',()=>{
-  const ids=[session.documentId,visual.documentId,merom.documentId,
+  const ids=[session.documentId,visual.documentId,merom.documentId,safety.documentId,
     workshop.documentId,lecture.documentId];
-  assert.equal(new Set(ids).size,5,'two decks share a documentId');
+  assert.equal(new Set(ids).size,6,'two decks share a documentId');
   for(const id of ids) assert.ok(id.length>0);
   assert.equal(shown.length,29);
   assert.equal(visual.slides.filter(s=>C.isShown(s)).length,30);
   assert.equal(merom.slides.filter(s=>C.isShown(s)).length,30);
+  assert.equal(safety.slides.filter(s=>C.isShown(s)).length,24);
 });
 
 /* The prompts are the thing the room was promised: a demo slide keeps its
@@ -30,7 +32,7 @@ test('every deck is its own document',()=>{
 test('every ready-made prompt is actually there',()=>{
   const marks=JSON.parse(readFileSync(new URL('../assets/tool-marks.json',import.meta.url),'utf8'));
   const known=new Set(Object.values(marks).map(m=>m.picture));
-  const demos=[...shown,...visual.slides,...merom.slides]
+  const demos=[...shown,...visual.slides,...merom.slides,...safety.slides]
     .filter(s=>C.isShown(s)&&s.type==='demo');
   assert.ok(demos.length>=4,`only ${demos.length} prompt slides`);
   for(const s of demos){
@@ -45,7 +47,7 @@ test('every ready-made prompt is actually there',()=>{
 
 /* A note is what the presenter reads while the room reads the slide. */
 test('every slide carries a presenter note',()=>{
-  for(const s of [...session.slides,...visual.slides,...merom.slides]){
+  for(const s of [...session.slides,...visual.slides,...merom.slides,...safety.slides]){
     assert.ok(s.note.trim().length>0,`${s.id} has no note`);
     assert.ok(s.note.length<=500,`${s.id} note is over the limit`);
     assert.ok(/[.?!]$/.test(s.note.trim()),`${s.id} note ends mid-sentence`);
@@ -55,7 +57,7 @@ test('every slide carries a presenter note',()=>{
 /* The arc moves in acts, and no transition may become the default. */
 test('each session keeps its tonal and motion variety',()=>{
   for(const [deck,name] of [[session,'session two'],[visual,'session three'],
-    [merom,'the Claude workshop']]){
+    [merom,'the Claude workshop'],[safety,'the safety workshop']]){
     const stage=deck.slides.filter(s=>C.isShown(s));
     const tally=(key)=>stage.reduce((t,s)=>({...t,[s[key]]:(t[s[key]]??0)+1}),{});
     const transitions=tally('transition');
@@ -77,11 +79,24 @@ test('every diagram on a slide is the one its source produced',()=>{
   const made=JSON.parse(readFileSync(new URL('../assets/diagrams.json',import.meta.url),'utf8'));
   const known=new Map(Object.entries(made).map(([name,d])=>[d.picture,name]));
   let found=0;
-  for(const s of [...session.slides,...visual.slides,...merom.slides]){
+  for(const s of [...session.slides,...visual.slides,...merom.slides,...safety.slides]){
     if(s.type!=='image'||!s.picture) continue;
     found++;
     assert.ok(known.has(s.picture),`slide ${s.id} carries a picture no diagram source produced`);
     assert.ok(s.alt.trim().length>0,`slide ${s.id} has no alt text`);
   }
   assert.ok(found>=20,`only ${found} diagram slides`);
+});
+
+/* The safety workshop is projected in front of people who write real
+   investigations, and the deck is on the open web: nothing on a slide may
+   carry what the workshop itself teaches them to delete. */
+test('the safety workshop shows no identifying detail',()=>{
+  const text=JSON.stringify(safety.slides.map(s=>({...s,picture:'',mark:'',objects:s.objects.map(o=>({...o,picture:''}))})));
+  for(const banned of ['קוגן','בן 74','בן 78','16.04','19.05','05.06','25.05'])
+    assert.ok(!text.includes(banned),`the safety deck carries "${banned}"`);
+  const demos=safety.slides.filter(s=>s.type==='demo');
+  assert.ok(demos.length>=6);
+  for(const s of demos.filter(s=>s.tool!=='NotebookLM'))
+    assert.match(s.prompt,/המצורף|מצורפים|הקובץ/,`${s.id} prompt does not work on the uploaded document`);
 });
