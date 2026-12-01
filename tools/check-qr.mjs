@@ -4,14 +4,14 @@
    returns exactly the URL it was made from. The decoder is fetched at check
    time rather than vendored: the deck itself keeps no dependencies.
 
-   Usage: node tools/check-qr.mjs
+   Usage: node tools/check-qr.mjs [assets/qr-workshops.json]
 */
 import { readFile } from "node:fs/promises";
 import { chromium, browserOptions } from "./browser-runtime.mjs";
 
 const DECODER = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";
 
-const codes = JSON.parse(await readFile("assets/qr-codes.json", "utf8"));
+const codes = JSON.parse(await readFile(process.argv[2] ?? "assets/qr-codes.json", "utf8"));
 const browser = await chromium.launch(browserOptions);
 const page = await browser.newPage();
 await page.goto("about:blank");

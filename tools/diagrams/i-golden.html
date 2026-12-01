@@ -9,22 +9,14 @@
   h3 small{display:block;font-size:24px;font-weight:400;color:var(--muted);margin-top:6px}
   .ltr{direction:ltr;unicode-bidi:isolate}
 
-.wrap{display:flex;gap:40px;align-items:center}
- .lock{flex:none;width:250px;height:290px;border-radius:30px;background:#f7f4fd;border:2px solid var(--purple);display:flex;align-items:center;justify-content:center}
- .list{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px}
- .del{border:2px solid var(--line);border-radius:20px;background:#fff;padding:22px 24px;font-size:30px;color:var(--ink);display:flex;gap:16px;align-items:center}
- .del i{font-style:normal;color:var(--purple);font-weight:700;font-size:30px}
- .del s{text-decoration-color:var(--purple);text-decoration-thickness:3px}
- .foot{margin-top:28px;border:2px solid var(--blue);border-radius:20px;padding:20px 24px;background:#f1f6fb;font-size:32px;text-align:center;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+ .c{display:flex;align-items:center;gap:26px;border:2px solid var(--line);border-radius:26px;background:#fff;padding:34px 34px;font-size:44px;font-weight:600;color:var(--ink)}
+ .c i{flex:none;width:64px;height:64px;border-radius:50%;background:#f7f4fd;border:2px solid var(--purple);display:flex;align-items:center;justify-content:center}
+ .foot{margin-top:30px;display:flex;align-items:center;justify-content:center;gap:22px;border:2px solid var(--blue);border-radius:26px;padding:26px;background:#f1f6fb;font-size:42px;color:var(--ink)}
  .foot b{color:var(--blue)}
 </style><body><div class="sheet" id="shot">
-<div class="wrap">
- <div class="lock"><svg width="140" height="170" viewBox="0 0 140 170" fill="none" stroke="#7a59bc" stroke-width="9" stroke-linecap="round"><path d="M32 72V48a38 38 0 0 1 76 0v24"/><rect x="12" y="72" width="116" height="88" rx="18"/><circle cx="70" cy="110" r="10" fill="#7a59bc" stroke="none"/><path d="M70 118v18"/></svg></div>
- <div class="list">
-  <div class="del"><i>✕</i><span><s>שמות</s> וראשי תיבות</span></div>
-  <div class="del"><i>✕</i><span><s>גיל</s> ותאריכים מדויקים</span></div>
-  <div class="del"><i>✕</i><span><s>מספרי תיק</s></span></div>
-  <div class="del"><i>✕</i><span><s>שם בית החולים</s> והמחלקה</span></div>
- </div></div>
-<div class="foot">מעלים ל־<span class="ltr">AI</span> <b>רק מסמך נקי</b></div>
+<div class="grid">
+ <div class="c"><i><svg width="26" height="26" viewBox="0 0 26 26" stroke="#7a59bc" stroke-width="4" stroke-linecap="round"><path d="M5 5l16 16M21 5L5 21"/></svg></i>שמות וראשי תיבות</div><div class="c"><i><svg width="26" height="26" viewBox="0 0 26 26" stroke="#7a59bc" stroke-width="4" stroke-linecap="round"><path d="M5 5l16 16M21 5L5 21"/></svg></i>גיל ותאריכים מדויקים</div>
+ <div class="c"><i><svg width="26" height="26" viewBox="0 0 26 26" stroke="#7a59bc" stroke-width="4" stroke-linecap="round"><path d="M5 5l16 16M21 5L5 21"/></svg></i>מספרי תיק</div><div class="c"><i><svg width="26" height="26" viewBox="0 0 26 26" stroke="#7a59bc" stroke-width="4" stroke-linecap="round"><path d="M5 5l16 16M21 5L5 21"/></svg></i>בית חולים ומחלקה</div></div>
+<div class="foot"><svg width="44" height="52" viewBox="0 0 140 170" fill="none" stroke="#4378ab" stroke-width="12" stroke-linecap="round"><path d="M32 72V48a38 38 0 0 1 76 0v24"/><rect x="12" y="72" width="116" height="88" rx="18"/></svg>מעלים <b>רק מסמך נקי</b></div>
 </div></body></html>

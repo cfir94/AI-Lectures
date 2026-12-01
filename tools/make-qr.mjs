@@ -10,6 +10,11 @@
    not return its own URL. Run that after this.
 
    Usage: node tools/make-qr.mjs            (writes assets/qr-codes.json)
+          node tools/make-qr.mjs workshops  (writes assets/qr-workshops.json)
+
+   The workshop codes live in their own file: the lecture's test holds every
+   code in qr-codes.json to a slide of the lecture, and a workshop's folder
+   link has no place there.
 */
 import { writeFile } from "node:fs/promises";
 import { chromium, browserOptions } from "./browser-runtime.mjs";
@@ -22,6 +27,14 @@ export const CODES = [
   { id: "manus", url: "https://manus.im/", label: "Manus" },
 ];
 
+/* Codes for workshop decks: the practice folder the room opens on its phones. */
+export const WORKSHOP_CODES = [
+  { id: "inbal-drive", url: "https://drive.google.com/drive/folders/16XQ3Keugo2yuOuxU_qacDCQ0Kq8i1y1v", label: "תיקיית התרגול" },
+];
+const SET = process.argv[2] === "workshops"
+  ? { codes: WORKSHOP_CODES, file: "assets/qr-workshops.json" }
+  : { codes: CODES, file: "assets/qr-codes.json" };
+
 /* `pearl`\u2019s surface: the five slides that carry a code all use it. */
 const GROUND = "#fafbfd";
 
@@ -33,7 +46,7 @@ async function main() {
   const page = await browser.newPage();
   await page.goto("about:blank");
   const out = {};
-  for (const code of CODES) {
+  for (const code of SET.codes) {
     const response = await fetch(SOURCE(code.url));
     if (!response.ok) throw new Error(`${code.id}: ${response.status}`);
     const raw = Buffer.from(await response.arrayBuffer()).toString("base64");
@@ -94,7 +107,7 @@ async function main() {
     );
   }
   await browser.close();
-  await writeFile("assets/qr-codes.json", JSON.stringify(out, null, 2) + "\n");
-  console.log("\nwrote assets/qr-codes.json — now run node tools/check-qr.mjs");
+  await writeFile(SET.file, JSON.stringify(out, null, 2) + "\n");
+  console.log(`\nwrote ${SET.file} — now run node tools/check-qr.mjs ${SET.file}`);
 }
 main();
