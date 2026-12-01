@@ -856,3 +856,7 @@ Integrated upstream 85a41f4 first. Cascades now use opaque per-word paint and op
 - The identifier-check exercise is hidden: uploading a document so the tool can find its identifying detail breaks the rule the room is being taught. It is replaced by cleaning by hand in Word before anything is uploaded, and a test fails if a shown prompt asks the tool for identifying detail.
 - The first exercise is now summary then table: each step is the picture of the result followed by a demo slide carrying its prompt. Every prompt opens with one sentence of context ("במקורות יש…") and none tells the tool who it is.
 
+### 2026-12-01 — `upload` field on demo and timer slides
+
+- The presenter saw the headline of a prompt slide run into its "מעלים: קובץ 01" line on his own screen: the line was a free object pinned at a fixed height, the headline flows. `demo` and `timer` now declare an optional `upload` text (60), rendered as `.scene-upload` in the scene flow, labelled in the editor. Documents without it are unchanged; every deck was re-audited clean. Checked at 1280×720 and 900×900.
+

@@ -523,6 +523,10 @@
         mark: picture(),
         link: link(),
         caption: text(150, false),
+        /* Which file the room uploads for this exercise. It sits in the
+           scene's own flow under the headline, so a headline that wraps to an
+           extra line pushes it down rather than running into it. */
+        upload: text(60, false),
         prompt: text(800, false),
       },
       beats: () => 1,
@@ -604,6 +608,7 @@
         minutes: digits(3),
         title: text(40, false),
         caption: text(150, false),
+        upload: text(60, false),
       },
       beats: () => 1,
     },

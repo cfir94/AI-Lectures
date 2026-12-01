@@ -110,10 +110,11 @@ test('the safety workshop shows no identifying detail',()=>{
   /* Every practice slide says, in its emphasised line, which file goes up. */
   const practice=[...demos.filter(s=>C.isShown(s)&&s.id!=='i-tomorrow'),safety.slides.find(s=>s.id==='i-practice')];
   for(const s of practice){
-    const line=s.objects.find(o=>o.type==='text'&&/^(מעלים|מקור):/.test(o.text));
-    assert.ok(line,`${s.id} does not say which file to upload`);
-    assert.ok(Number(line.weight)>=600&&line.opacity==='100',`${s.id} names its file in a quiet line`);
-    assert.match(line.text,/\d\d/,`${s.id} names its file without the folder's number`);
+    /* The field, not a free object: a pinned box stays put while the
+       headline above it wraps, and the two collided on a narrower screen. */
+    assert.match(s.upload,/^(מעלים|מקור):/,`${s.id} does not say which file to upload`);
+    assert.match(s.upload,/\d\d/,`${s.id} names its file without the folder's number`);
+    assert.ok(!s.objects.some(o=>o.type==='text'&&/^(מעלים|מקור):/.test(o.text)),`${s.id} still pins its upload line`);
   }
 });
 
