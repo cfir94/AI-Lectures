@@ -23,7 +23,7 @@ test('every deck is its own document',()=>{
   assert.equal(shown.length,29);
   assert.equal(visual.slides.filter(s=>C.isShown(s)).length,30);
   assert.equal(merom.slides.filter(s=>C.isShown(s)).length,30);
-  assert.equal(safety.slides.filter(s=>C.isShown(s)).length,25);
+  assert.equal(safety.slides.filter(s=>C.isShown(s)).length,27);
 });
 
 /* The prompts are the thing the room was promised: a demo slide keeps its
@@ -96,11 +96,19 @@ test('the safety workshop shows no identifying detail',()=>{
   for(const banned of ['קוגן','בן 74','בן 78','16.04','19.05','05.06','25.05'])
     assert.ok(!text.includes(banned),`the safety deck carries "${banned}"`);
   const demos=safety.slides.filter(s=>s.type==='demo');
-  assert.ok(demos.length>=6);
-  for(const s of demos.filter(s=>s.tool!=='NotebookLM'))
-    assert.match(s.prompt,/במקורות|שבמקורות/,`${s.id} prompt does not point NotebookLM at its sources`);
+  assert.ok(demos.filter(s=>C.isShown(s)).length>=5);
+  const asks=demos.filter(s=>C.isShown(s)&&s.id!=='i-video');
+  assert.ok(asks.length>=4,'the prompt check examined nothing');
+  for(const s of asks){
+    assert.match(s.prompt,/^במקורות יש/,`${s.id} prompt does not open with its context`);
+    assert.doesNotMatch(s.prompt,/^אתה /,`${s.id} prompt still tells the tool who it is`);
+  }
+  /* The room is taught to clean before uploading, so no shown exercise may
+     upload a document in order to ask what identifying detail it holds. */
+  for(const s of asks)
+    assert.doesNotMatch(s.prompt,/פרטים מזהים/,`${s.id} asks the tool to find identifying detail`);
   /* Every practice slide says, in its emphasised line, which file goes up. */
-  const practice=[...demos.filter(s=>s.id!=='i-tomorrow'),safety.slides.find(s=>s.id==='i-practice')];
+  const practice=[...demos.filter(s=>C.isShown(s)&&s.id!=='i-tomorrow'),safety.slides.find(s=>s.id==='i-practice')];
   for(const s of practice){
     const line=s.objects.find(o=>o.type==='text'&&/^(מעלים|מקור):/.test(o.text));
     assert.ok(line,`${s.id} does not say which file to upload`);
