@@ -851,3 +851,8 @@ Integrated upstream 85a41f4 first. Cascades now use opaque per-word paint and op
 - Files are referred to by the presenter's flat numbering 01–27. The file to upload is a bold free text object on each practice slide rather than the demo accent, because the demo renderer runs the accent inline with the title. Ranges are written "03 עד 09": a dash between two numbers flips in an RTL line.
 - Agenda generalised (summary / comparison and conclusions / passing it on) with larger cards; the golden-rule slide lost its strike-through, which read as deleting half of each item.
 
+### 2026-12-01 — safety workshop, third round
+
+- The identifier-check exercise is hidden: uploading a document so the tool can find its identifying detail breaks the rule the room is being taught. It is replaced by cleaning by hand in Word before anything is uploaded, and a test fails if a shown prompt asks the tool for identifying detail.
+- The first exercise is now summary then table: each step is the picture of the result followed by a demo slide carrying its prompt. Every prompt opens with one sentence of context ("במקורות יש…") and none tells the tool who it is.
+
